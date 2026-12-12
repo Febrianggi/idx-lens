@@ -1,5 +1,7 @@
 # IDX Lens
 
+Bahasa Indonesia: [README.id.md](README.id.md)
+
 An Indonesian stock research project. The working backend collects recent
 Yahoo Finance chart quotes and price bars into MySQL and exposes authenticated
 read endpoints through FastAPI.
@@ -39,6 +41,7 @@ Daily-history backfilling and the prediction model remain later work.
 
 | Path | Purpose |
 | --- | --- |
+| `README.id.md` | Indonesian version of this README. |
 | `web/` | Visual dashboard, styling, charts, its existing server routes, and frontend tests. |
 | `collector/sync_yahoo.py` | One run of the corrected Yahoo chart HTTP collector; writes quotes, bars, and sync logs. |
 | `collector/requirements.txt` | Collector dependencies. The HTTP implementation does not import yfinance. |

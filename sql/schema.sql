@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS latest_quotes (
   currency VARCHAR(8) NULL,
   market_time DATETIME NULL COMMENT 'Timestamp supplied by market data source, UTC',
   fetched_at DATETIME NOT NULL COMMENT 'Timestamp collector fetched quote, UTC',
-  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance via yfinance',
+  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance chart (HTTP)',
   status VARCHAR(24) NOT NULL DEFAULT 'ok',
   PRIMARY KEY (ticker), KEY idx_quote_fetched (fetched_at),
   CONSTRAINT fk_quote_ticker FOREIGN KEY (ticker) REFERENCES tickers(ticker) ON DELETE CASCADE
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS price_bars (
   open_price DECIMAL(18,4) NULL, high_price DECIMAL(18,4) NULL,
   low_price DECIMAL(18,4) NULL, close_price DECIMAL(18,4) NULL,
   adj_close DECIMAL(18,4) NULL, volume BIGINT NULL,
-  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance via yfinance',
+  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance chart (HTTP)',
   ingested_at DATETIME NOT NULL,
   PRIMARY KEY (ticker, interval_code, bar_time), KEY idx_bars_time (bar_time),
   CONSTRAINT fk_bars_ticker FOREIGN KEY (ticker) REFERENCES tickers(ticker) ON DELETE CASCADE
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS fundamentals (
   currency VARCHAR(8) NULL,
   period_end DATE NOT NULL,
   fetched_at DATETIME NOT NULL,
-  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance via yfinance',
+  source VARCHAR(64) NOT NULL DEFAULT 'Yahoo Finance chart (HTTP)',
   PRIMARY KEY (ticker, metric_name, period_end), KEY idx_fundamentals_fetch (fetched_at),
   CONSTRAINT fk_fundamentals_ticker FOREIGN KEY (ticker) REFERENCES tickers(ticker) ON DELETE CASCADE
 ) ENGINE=InnoDB;
