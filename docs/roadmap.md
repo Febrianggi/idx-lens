@@ -5,9 +5,9 @@ The stage numbers retain the original roadmap labels.
 
 | Stage | Work | Completion evidence |
 | --- | --- | --- |
-| 0 — complete | Local MySQL, corrected collector, authenticated API. | Six successful syncs, connected health response, six authenticated quotes on 30 October 2026. |
-| 1 — complete | Clean source, credential exclusions, dependency records, setup guide, verification, GitHub repository. | First commit pushed; Windows and Linux backend jobs passed on 30 October 2026. |
-| 4 — next | Several years of daily stock, IHSG, and selected peer history. | Validated dates, corporate-action handling, missing-data checks, repeatable imports. |
+| 0 (complete) | Local MySQL, corrected collector, authenticated API. | Six successful syncs, connected health response, six authenticated quotes on 30 October 2026. |
+| 1 (complete) | Clean source, credential exclusions, dependency records, setup guide, verification, GitHub repository. | First commit pushed; Windows and Linux backend jobs passed on 30 October 2026. |
+| 4 (next) | Several years of daily stock, IHSG, and selected peer history. | Validated dates, corporate-action handling, missing-data checks, repeatable imports. |
 | 5 | XGBoost prototype and simple baselines. | Chronological validation with overlap gaps, untouched holdout, error/direction results. |
 | 2 + 6 | Improve UI and add the prediction tab together. | UI displays actual model output, issue/data times, model version, and measured uncertainty. |
 | 3 | Public static dashboard through GitHub Pages. | Public URL, working project paths, no client credentials, approved public data. |

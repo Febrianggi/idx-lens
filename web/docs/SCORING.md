@@ -4,7 +4,7 @@ This is an auditable heuristic, not a forecast probability or a backtested tradi
 
 Let `up(x,a,b) = 100 × clamp((x−a)/(b−a),0,1)` and `down = 100 − up`.
 
-## 1. Fundamentals — 30% overall weight
+## 1. Fundamentals (30% overall weight)
 
 | Input | Sub-weight | Score rule |
 | --- | ---: | --- |
@@ -19,7 +19,7 @@ Let `up(x,a,b) = 100 × clamp((x−a)/(b−a),0,1)` and `down = 100 − up`.
 
 The layer is the sub-weighted mean of available inputs. Coverage is available sub-weight divided by applicable sub-weight. Financials have 90 applicable points after DER exclusion and use a bank-style template. Refine the taxonomy for insurers and other financial industries before live use. Growth, margin and valuation cutoffs are configurable code assumptions, not empirical sector percentiles. Financial-statement `asOf` is the statement publication/observation time, not the HTTP fetch time. No stale financials receive score credit.
 
-## 2. Technicals — 35%
+## 2. Technicals (35%)
 
 | Component | Sub-weight | Rule |
 | --- | ---: | --- |
@@ -39,7 +39,7 @@ Crossing event flags compare the previous and current daily values:
 
 Crossing flags explain events; they do not add a hidden bonus to the weighted score. A current daily bar can be provisional. Support = minimum low of the prior 20 sessions; resistance = their maximum high; the current candle is excluded.
 
-## 3. Smart money / bandarmology — 20%
+## 3. Smart money / bandarmology (20%)
 
 Actual foreign net flow is `foreign buy IDR − foreign sell IDR`. The weekly value is **five trading sessions**, not a calendar-week total. Five actual dated flow rows must align with the last five candle dates. Missing flow is never synthesized from price or volume.
 
@@ -50,7 +50,7 @@ Actual foreign net flow is `foreign buy IDR − foreign sell IDR`. The weekly va
 
 With full foreign/CMF coverage: score ≥65 = Accumulation, ≤35 = Distribution, otherwise Neutral. Without full evidence the participant rating is Unavailable; the partial layer score and its 40% coverage remain inspectable.
 
-## 4. Sentiment — 15%
+## 4. Sentiment (15%)
 
 The included RSS baseline:
 

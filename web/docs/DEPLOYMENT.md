@@ -29,7 +29,7 @@ pnpm run start:next
 
 `pnpm dev` and `pnpm build` are the separate Vinext/Worker commands retained for the hosted Site target. Use the `:next` scripts on Vercel or Netlify. Do not set static-export mode: the market API requires server execution.
 
-## Vercel — personal, non-commercial deployment
+## Vercel (personal, non-commercial deployment)
 
 1. Extract the source and push it to a repository you control. Keep `.env.local` and all credentials untracked. The sample `.env.example` is safe to commit.
 2. Sign in to Vercel and select **Add New → Project → Import Git Repository**.
@@ -41,7 +41,7 @@ pnpm run start:next
 
 Vercel Hobby is free for personal, non-commercial projects and has usage limits. A commercial dashboard needs an appropriate paid plan. Free hosting does not grant free market data or exchange redistribution rights.
 
-## Netlify — alternative
+## Netlify (alternative)
 
 1. Push the same repository to Git and select **Add new project → Import an existing project** in Netlify.
 2. Select your repository. Netlify detects Next.js and applies its supported framework integration automatically.

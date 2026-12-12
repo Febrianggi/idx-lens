@@ -1,4 +1,4 @@
-# Stage 1 — publish a clean source repository
+# Stage 1: publish a clean source repository
 
 Work in your existing, successful Windows installation. Keep the API running
 in its own terminal; run the following commands in a second PowerShell
