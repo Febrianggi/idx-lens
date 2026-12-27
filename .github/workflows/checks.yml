@@ -40,3 +40,23 @@ jobs:
         run: python scripts/check_git.py --tracked
       - name: Test without external services
         run: python -m pytest -q
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: npx --yes pnpm@11.25.0 install --frozen-lockfile
+      - name: Check public frontend types
+        run: npx --yes pnpm@11.25.0 run typecheck:pages
+      - name: Run frontend tests
+        run: npx --yes pnpm@11.25.0 test
+      - name: Build public dashboard
+        run: npx --yes pnpm@11.25.0 run build:pages

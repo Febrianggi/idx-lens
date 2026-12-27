@@ -87,3 +87,28 @@ def test_api_failure_preserves_previous_file_and_does_not_print_token(exporter, 
     assert exporter.main() == 1
     assert target.read_bytes() == b'previous snapshot'
     assert 'test-only-secret' not in capsys.readouterr().out
+
+
+def daily(day, close):
+    return {'ticker':'BBCA.JK','interval_code':'1d','bar_time':day+'T02:00:00Z',
+            'open_price':close,'high_price':close,'low_price':close,'close_price':close,'volume':1000}
+
+
+@pytest.mark.parametrize('days, expected', [
+    (['2026-10-28','2026-10-29'], 4940),               # session before the quote is stored
+    (['2026-10-28','2026-10-29','2026-10-30'], 4940),  # today's bar is not the previous close
+    (['2026-10-27','2026-10-28'], 5000.0),             # 29 October is missing: keep the source value
+    ([], 5000.0),
+])
+def test_previous_close_comes_from_the_session_before_the_quote(exporter, days, expected):
+    closes = {'2026-10-27':5250,'2026-10-28':5275,'2026-10-29':4940,'2026-10-30':4980}
+    notes = []
+    result = exporter.collect('test-only-secret', read=reader(bars=[daily(d, closes[d]) for d in days]), now=NOW, notes=notes)
+    assert result['stocks'][0]['quote']['previousClose'] == expected
+    assert len(notes) == 1 and ('replaced' in notes[0]) == (expected == 4940)
+
+
+def test_previous_close_spans_a_weekend_but_not_an_unexplained_gap(exporter):
+    bars = [{'time':'2026-10-30','close':4980}]
+    assert exporter.confirmed_previous_close(bars, '2026-11-02T03:00:00Z') == 4980
+    assert exporter.confirmed_previous_close(bars, '2026-11-03T03:00:00Z') is None
