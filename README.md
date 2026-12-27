@@ -56,6 +56,7 @@ The prediction model remains later work.
 | `scripts/check_git.py` | Checks staged/tracked files for excluded paths and several common credential patterns. |
 | `scripts/freeze_environment.py` | Records exact installed versions for the current OS and Python version. |
 | `ml/evaluate.py` | Compares an XGBoost prototype with simple baselines on stored daily bars; see [Model evaluation](docs/model-evaluation.md). |
+| `ml/signals.py` | Writes price ranges, unusual moves and a trend rule for each stock to `web/data/signals.json`; see [Signals](docs/signals.md). |
 | `ml/requirements.txt` | Optional model dependencies; the collector and API do not need them. |
 | `tests/` | Isolated collector, API, and Git-check tests. No Yahoo requests or MySQL access. |
 | `.github/workflows/checks.yml` | Runs checks with Python 3.12 on standard Windows and Linux runners. |

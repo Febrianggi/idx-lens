@@ -36,6 +36,7 @@ backups/
 idx-lens-stage1-backups/
 data/raw/
 ml/artifacts/
+web/data/signals.local.json
 
 # Frontend/build/tool state.
 node_modules/
