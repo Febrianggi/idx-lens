@@ -93,7 +93,7 @@
     "name": "IDX COMPOSITE",
     "quote": {
       "price": 5057.05,
-      "previousClose": 5282.31,
+      "previousClose": null,
       "currency": "IDR",
       "marketTime": "2026-10-30T09:00:05Z",
       "fetchedAt": "2026-10-30T13:23:00Z",

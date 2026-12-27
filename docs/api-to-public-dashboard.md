@@ -48,6 +48,12 @@ loopback API, refuses redirects/proxy routing, and does not print the token.
 It does not copy database configuration, sync logs, private fields, or browser
 watchlists. It validates quote currency, prices, identities, and timestamps.
 
+When the daily bar of the session before a quote is stored, the exporter uses
+its close as the previous close and prints a `NOTE` if the quote feed supplied
+something else. The IHSG quote of 30 October 2026 carried the close of 28
+October, which turned a 0.80% fall into 4.26%. A `NOTE` that says "not checked"
+means the daily history is missing or behind: import it, then export again.
+
 The exporter retains the previous file on API or validation failure. Read its
 error message and resolve it before assuming that a new snapshot was produced.
 An unavailable API does not silently switch the dashboard back to sample data.

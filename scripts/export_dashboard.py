@@ -113,7 +113,24 @@ def daily_bars(rows, ticker, now):
     return sorted(result, key=lambda bar: bar["time"]), omitted
 
 
-def collect(token, *, read=request_json, now=None, max_age_seconds=900):
+def confirmed_previous_close(bars, market_time):
+    """Close of the session before market_time, or None when the stored bars cannot settle it.
+
+    The quote feed has supplied a close from two sessions back, so finished daily
+    bars take precedence whenever no weekday is missing in between.
+    """
+    day = stamp(market_time).astimezone(WIB).date()
+    earlier = [bar for bar in bars if bar["time"] < day.isoformat()]
+    if not earlier:
+        return None
+    last = datetime.fromisoformat(earlier[-1]["time"]).date()
+    skipped = any((last + timedelta(days=n)).weekday() < 5 for n in range(1, (day - last).days))
+    if skipped and not any(bar["time"] == day.isoformat() for bar in bars):
+        return None
+    return earlier[-1]["close"]
+
+
+def collect(token, *, read=request_json, now=None, max_age_seconds=900, notes=None):
     now = now or datetime.now(timezone.utc)
     health = read("/health", token)
     if not isinstance(health, dict) or health.get("database") != "connected" or health.get("status") != "ok":
@@ -148,6 +165,12 @@ def collect(token, *, read=request_json, now=None, max_age_seconds=900):
         ticker = row["ticker"]
         quote = observation(row, now)
         bars, omitted = daily_bars(read("/v1/bars?" + urlencode({"ticker": ticker, "interval": "1d", "limit": 600}), token), ticker, now)
+        previous = confirmed_previous_close(bars, quote["marketTime"])
+        if notes is not None and previous is None:
+            notes.append(ticker + ": previous close not checked, no daily bar for the session before the quote")
+        elif notes is not None and previous != quote["previousClose"]:
+            notes.append(f"{ticker}: previous close {quote['previousClose']} replaced by the daily close {previous}")
+        quote["previousClose"] = quote["previousClose"] if previous is None else previous
         return {"ticker": ticker, "name": str(row.get("company_name") or ticker)[:255],
                 "quote": quote, "dailyBars": bars, "omittedDailyBars": omitted}
 
@@ -182,12 +205,15 @@ def main():
         print("FAIL: configure the bearer token privately in api/.env.")
         return 1
     try:
-        payload = collect(token, max_age_seconds=args.max_age_minutes * 60)
+        notes = []
+        payload = collect(token, max_age_seconds=args.max_age_minutes * 60, notes=notes)
         target = ROOT / "web" / "data" / "api-market.json"
         write_snapshot(target, payload)
         print("Exported", len(payload["stocks"]), "stock quotes to web/data/api-market.json")
         print("IHSG:", "included" if payload["index"] else "not collected; shown as unavailable")
         print("Daily bars:", sum(len(stock["dailyBars"]) for stock in payload["stocks"]))
+        for note in notes:
+            print("NOTE", note)
         print("Only whitelisted market observations were exported; review this file before publishing.")
         return 0
     except (ExportError, OSError) as exc:
